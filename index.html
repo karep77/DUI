@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ClearSkyAlert - Wettervorhersagen für Astronomen. Nie wieder eine klare Nacht verpassen.">
+    <title>ClearSkyAlert | Wettervorhersagen für Astronomen</title>
+    
+    <!-- Google Fonts - Open Sans (SIL Open Font License) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Grundlegende Variablen */
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-card: #252542;
+            --primary: #eab308;
+            --text: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --border: #3a3a5a;
+            --focus: #22d3ee;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg-dark);
+        }
+
+        /* Skip-Link für Tastaturnavigation */
+        .skip-link {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            background: var(--primary);
+            color: #000;
+            padding: 8px 16px;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Fokus-Styles */
+        a:focus, button:focus, input:focus {
+            outline: 3px solid var(--focus);
+            outline-offset: 2px;
+        }
+
+        a {
+            color: var(--focus);
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-card);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo:hover {
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            font-size: 1.5rem;
+        }
+
+        .nav-main {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .nav-main a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 8px 12px;
+        }
+
+        .nav-main a:hover,
+        .nav-main a[aria-current="page"] {
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 550px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 6px;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: #fbbf24;
+            color: #000;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+        }
+
+        /* Features */
+        .features {
+            padding: 50px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 50px 0;
+            background: var(--bg-card);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+        }
+
+        .pricing-tier {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .pricing-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .pricing-price span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .pricing-description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .pricing-features li {
+            padding: 6px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-muted);
+        }
+
+        .pricing-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #22c55e;
+        }
+
+        .pricing-card .btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 40px 0 25px;
+            margin-top: 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-main {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip-Link für Tastaturnutzer -->
+    <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="ClearSkyAlert Startseite">
+                <span class="logo-icon" aria-hidden="true">★</span>
+                ClearSkyAlert
+            </a>
+            
+            <nav class="nav-main" role="navigation" aria-label="Hauptnavigation">
+                <a href="index.html" aria-current="page">Startseite</a>
+                <a href="about.html">Über uns</a>
+                <a href="license.html">Lizenz</a>
+                <a href="privacy.html">Datenschutz</a>
+                <a href="contact.html">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="container">
+                <h1 id="hero-heading">Nie wieder eine <span>klare Nacht</span> verpassen</h1>
+                <p class="hero-subtitle">
+                    Präzise Wettervorhersagen speziell für Astronomen. 
+                    Erhalte Push-Benachrichtigungen, wenn die Sterne auf dich warten.
+                </p>
+                <div class="hero-cta">
+                    <a href="#pricing" class="btn btn-primary">Jetzt starten</a>
+                    <a href="about.html" class="btn btn-secondary">Mehr erfahren</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" aria-labelledby="features-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="features-heading">Für Hobbyastronomen entwickelt</h2>
+                    <p>Alles was du brauchst, um die perfekte Beobachtungsnacht zu planen.</p>
+                </div>
+                
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">☁️</div>
+                        <h3>Wolkenvorhersage</h3>
+                        <p>Detaillierte Prognosen zur Bewölkung in verschiedenen Höhenschichten – bis zu 14 Tage im Voraus.</p>
+                    </article>
+                    
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🔔</div>
+                        <h3>Smart Alerts</h3>
+                        <p>Erhalte Benachrichtigungen, wenn an deinem Standort optimale Beobachtungsbedingungen herrschen.</p>
+                    </article>
+                    
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🌡️</div>
+                        <h3>Seeing-Prognose</h3>
+                        <p>Atmosphärische Turbulenz-Vorhersagen für Astrofotografie und Deep-Sky-Beobachtungen.</p>
+                    </article>
+                    
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🌙</div>
+                        <h3>Mondphasen</h3>
+                        <p>Integrierte Mondkalender helfen dir, die dunkelsten Nächte für Deep-Sky-Objekte zu finden.</p>
+                    </article>
+                    
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">📍</div>
+                        <h3>Multi-Standort</h3>
+                        <p>Speichere mehrere Beobachtungsplätze und vergleiche die Bedingungen auf einen Blick.</p>
+                    </article>
+                    
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">📊</div>
+                        <h3>Statistiken</h3>
+                        <p>Analysiere vergangene Nächte und erkenne Muster für deine Region.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="pricing" id="pricing" aria-labelledby="pricing-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="pricing-heading">Wähle deinen Plan</h2>
+                    <p>Starte gratis und upgrade jederzeit.</p>
+                </div>
+                
+                <div class="pricing-grid">
+                    <!-- Free Plan -->
+                    <article class="pricing-card">
+                        <h3 class="pricing-tier">Free</h3>
+                        <div class="pricing-price">0 € <span>/ Monat</span></div>
+                        <p class="pricing-description">Perfekt zum Ausprobieren</p>
+                        <ul class="pricing-features">
+                            <li>3-Tage-Vorhersage</li>
+                            <li>1 Standort</li>
+                            <li>Grundlegende Wolkenprognose</li>
+                            <li>Mondphasen-Kalender</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-secondary">Gratis starten</a>
+                    </article>
+                    
+                    <!-- Stargazer Plan -->
+                    <article class="pricing-card featured">
+                        <h3 class="pricing-tier">Stargazer</h3>
+                        <div class="pricing-price">4,99 € <span>/ Monat</span></div>
+                        <p class="pricing-description">Für engagierte Hobbyastronomen</p>
+                        <ul class="pricing-features">
+                            <li>14-Tage-Vorhersage</li>
+                            <li>3 Standorte</li>
+                            <li>Push-Benachrichtigungen</li>
+                            <li>Erweiterte Wolkenprognose</li>
+                            <li>Seeing-Vorhersage</li>
+                            <li>E-Mail-Support</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary">Jetzt abonnieren</a>
+                    </article>
+                    
+                    <!-- Observatory Plan -->
+                    <article class="pricing-card">
+                        <h3 class="pricing-tier">Observatory</h3>
+                        <div class="pricing-price">9,99 € <span>/ Monat</span></div>
+                        <p class="pricing-description">Für Profis und Vereine</p>
+                        <ul class="pricing-features">
+                            <li>Unbegrenzte Standorte</li>
+                            <li>API-Zugang</li>
+                            <li>Detaillierte Seeing-Prognose</li>
+                            <li>Historische Daten</li>
+                            <li>Prioritäts-Support</li>
+                            <li>Keine Werbung</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-secondary">Kontakt aufnehmen</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>ClearSkyAlert</h4>
+                    <p style="color: var(--color-text-muted); font-size: 0.9rem;">
+                        Wettervorhersagen für Astronomen.<br>
+                        Ein Produkt der NovaSoft GmbH.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Produkt</h4>
+                    <ul>
+                        <li><a href="#features-heading">Features</a></li>
+                        <li><a href="#pricing">Preise</a></li>
+                        <li><a href="about.html">Über uns</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Rechtliches</h4>
+                    <ul>
+                        <li><a href="imprint.html">Impressum</a></li>
+                        <li><a href="privacy.html">Datenschutz</a></li>
+                        <li><a href="license.html">Lizenz & AGB</a></li>
+                        <li><a href="accessibility.html">Barrierefreiheit</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Kontakt</h4>
+                    <ul>
+                        <li><a href="contact.html">Kontaktformular</a></li>
+                        <li><a href="mailto:e12227668@student.tuwien.ac.at">e12227668@student.tuwien.ac.at</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 NovaSoft GmbH. Alle Rechte vorbehalten.</p>
+                <p>
+                    <a href="accessibility.html">Barrierefreiheitserklärung</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

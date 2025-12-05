@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Impressum der NovaSoft GmbH - Angaben gemäß §24 Mediengesetz">
+    <title>Impressum | ClearSkyAlert</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-card: #252542;
+            --primary: #eab308;
+            --text: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --border: #3a3a5a;
+            --focus: #22d3ee;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg-dark);
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            background: var(--primary);
+            color: #000;
+            padding: 8px 16px;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        a:focus, button:focus, input:focus {
+            outline: 3px solid var(--focus);
+            outline-offset: 2px;
+        }
+
+        a {
+            color: var(--focus);
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-card);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo:hover {
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            font-size: 1.5rem;
+        }
+
+        .nav-main {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .nav-main a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 8px 12px;
+        }
+
+        .nav-main a:hover,
+        .nav-main a[aria-current="page"] {
+            color: var(--primary);
+        }
+
+        /* Content */
+        .page-content {
+            padding: 40px 0;
+        }
+
+        .page-content h1 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .page-content h2 {
+            font-size: 1.3rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-content p {
+            margin-bottom: 12px;
+            color: var(--text-muted);
+        }
+
+        .page-content strong {
+            color: var(--text);
+        }
+
+        .info-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .info-block p {
+            margin-bottom: 8px;
+        }
+
+        .info-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 600px) {
+            .header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-main {
+                justify-content: center;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+    <header class="header" role="banner">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="ClearSkyAlert Startseite">
+                <span class="logo-icon" aria-hidden="true">★</span>
+                ClearSkyAlert
+            </a>
+            
+            <nav class="nav-main" role="navigation" aria-label="Hauptnavigation">
+                <a href="index.html">Startseite</a>
+                <a href="about.html">Über uns</a>
+                <a href="license.html">Lizenz</a>
+                <a href="privacy.html">Datenschutz</a>
+                <a href="contact.html">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="page-content">
+        <div class="container">
+            <h1>Impressum</h1>
+            
+            <p>Angaben gemäß § 24 Mediengesetz (MedienG) sowie § 5 E-Commerce-Gesetz (ECG).</p>
+
+            <h2>Medieninhaber und Herausgeber</h2>
+            <div class="info-block">
+                <p><strong>NovaSoft GmbH</strong></p>
+                <p>Altschauerberg 8</p>
+                <p>91448 Emskirchen</p>
+                <p>Österreich</p>
+            </div>
+
+            <h2>Kontakt</h2>
+            <div class="info-block">
+                <p><strong>E-Mail:</strong> e12227668@student.tuwien.ac.at</p>
+                <p><strong>Telefon:</strong> +43 1 234 567 89</p>
+            </div>
+
+            <h2>Unternehmensgegenstand</h2>
+            <p>Entwicklung und Vertrieb von Software, insbesondere von Anwendungen für Wettervorhersagen und astronomische Planungstools.</p>
+
+            <h2>Firmenbuchdaten</h2>
+            <div class="info-block">
+                <p><strong>Firmenbuchnummer:</strong> FN 123456a</p>
+                <p><strong>Firmenbuchgericht:</strong> Handelsgericht Wien</p>
+                <p><strong>UID-Nummer:</strong> ATU12345678</p>
+            </div>
+
+            <h2>Vertretungsbefugte Organe</h2>
+            <p><strong>Geschäftsführer:</strong> Karim Ait-Tahar</p>
+
+            <h2>Anwendbare Rechtsvorschriften</h2>
+            <p>Gewerbeordnung (GewO), E-Commerce-Gesetz (ECG), Mediengesetz (MedienG)</p>
+            <p>Abrufbar unter: <a href="https://www.ris.bka.gv.at" target="_blank" rel="noopener noreferrer">www.ris.bka.gv.at</a></p>
+
+            <h2>Aufsichtsbehörde</h2>
+            <p>Magistrat der Stadt Wien</p>
+
+            <h2>Grundlegende Richtung des Mediums</h2>
+            <p>Diese Website dient der Information über die Produkte und Dienstleistungen der NovaSoft GmbH, insbesondere der Software „ClearSkyAlert". Die Inhalte umfassen Produktbeschreibungen, Preisinformationen sowie rechtliche Hinweise.</p>
+
+            <h2>Haftungshinweis</h2>
+            <p>Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+
+            <h2>Urheberrecht</h2>
+            <p>Die Inhalte dieser Website sind urheberrechtlich geschützt. Jede Verwertung außerhalb der Grenzen des Urheberrechtsgesetzes bedarf der vorherigen schriftlichen Zustimmung der NovaSoft GmbH.</p>
+
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 NovaSoft GmbH</p>
+                <div class="footer-links">
+                    <a href="imprint.html">Impressum</a>
+                    <a href="privacy.html">Datenschutz</a>
+                    <a href="license.html">Lizenz</a>
+                    <a href="accessibility.html">Barrierefreiheit</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
