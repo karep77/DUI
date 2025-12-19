@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lizenzbestimmungen und Nutzungsbedingungen für ClearSkyAlert">
+    <title>Lizenz & AGB | ClearSkyAlert</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-card: #252542;
+            --primary: #eab308;
+            --text: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --border: #3a3a5a;
+            --focus: #22d3ee;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg-dark);
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            background: var(--primary);
+            color: #000;
+            padding: 8px 16px;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        a:focus, button:focus, input:focus {
+            outline: 3px solid var(--focus);
+            outline-offset: 2px;
+        }
+
+        a {
+            color: var(--focus);
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-card);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo:hover {
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            font-size: 1.5rem;
+        }
+
+        .nav-main {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .nav-main a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 8px 12px;
+        }
+
+        .nav-main a:hover,
+        .nav-main a[aria-current="page"] {
+            color: var(--primary);
+        }
+
+        /* Content */
+        .page-content {
+            padding: 40px 0;
+        }
+
+        .page-content h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .page-content h2 {
+            font-size: 1.3rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-content h3 {
+            font-size: 1.1rem;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        .page-content p {
+            margin-bottom: 12px;
+            color: var(--text-muted);
+        }
+
+        .page-content ul, .page-content ol {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            color: var(--text-muted);
+        }
+
+        .page-content li {
+            margin-bottom: 6px;
+        }
+
+        .page-content strong {
+            color: var(--text);
+        }
+
+        .info-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .info-block.warning {
+            border-color: var(--primary);
+        }
+
+        .info-block p {
+            margin-bottom: 8px;
+        }
+
+        .info-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 600px) {
+            .header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-main {
+                justify-content: center;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+    <header class="header" role="banner">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="ClearSkyAlert Startseite">
+                <span class="logo-icon" aria-hidden="true">★</span>
+                ClearSkyAlert
+            </a>
+            
+            <nav class="nav-main" role="navigation" aria-label="Hauptnavigation">
+                <a href="index.html">Startseite</a>
+                <a href="ueber-uns.html">Über uns</a>
+                <a href="lizenz.html" aria-current="page">Lizenz</a>
+                <a href="datenschutz.html">Datenschutz</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="page-content">
+        <div class="container">
+            <h1>Lizenz & Nutzungsbedingungen</h1>
+            <p class="subtitle">Stand: Dezember 2025</p>
+
+            <h2>1. Geltungsbereich</h2>
+            <p>Diese Nutzungsbedingungen gelten für die Nutzung der Software „ClearSkyAlert" (im Folgenden „Software") der NovaSoft GmbH (im Folgenden „Anbieter"). Mit der Nutzung der Software erklären Sie sich mit diesen Bedingungen einverstanden.</p>
+
+            <h2>2. Vertragsgegenstand</h2>
+            <p>ClearSkyAlert ist eine Softwareanwendung zur Anzeige von Wettervorhersagen, die speziell auf die Bedürfnisse von Hobbyastronomen zugeschnitten ist. Die Software umfasst je nach gewähltem Tarif unterschiedliche Funktionen wie Wolkenvorhersagen, Seeing-Prognosen, Mondphasen-Kalender und Push-Benachrichtigungen.</p>
+
+            <h2>3. Nutzungsrechte</h2>
+            
+            <h3>3.1 Eingeräumte Rechte</h3>
+            <p>Mit dem Erwerb eines Abonnements erhalten Sie folgende Rechte:</p>
+            <ul>
+                <li>Ein <strong>einfaches, nicht-exklusives</strong> Nutzungsrecht an der Software</li>
+                <li>Die Nutzung auf bis zu <strong>3 Endgeräten</strong> gleichzeitig (bei Stargazer und Observatory)</li>
+                <li>Das Recht zur <strong>privaten, nicht-kommerziellen</strong> Nutzung</li>
+                <li>Zugang zu allen Funktionen des gebuchten Tarifs</li>
+                <li>Zugang zu Updates während der Laufzeit des Abonnements</li>
+            </ul>
+
+            <h3>3.2 Einschränkungen</h3>
+            <p>Folgende Handlungen sind ausdrücklich <strong>nicht gestattet</strong>:</p>
+            <ul>
+                <li>Weitergabe, Verkauf oder Unterlizenzierung der Software an Dritte</li>
+                <li>Dekompilierung, Reverse Engineering oder Disassemblierung der Software, außer in dem gesetzlich zulässigen Umfang (§ 40e UrhG)</li>
+                <li>Entfernung oder Veränderung von Urheberrechtsvermerken</li>
+                <li>Kommerzielle Nutzung ohne separate Vereinbarung</li>
+                <li>Automatisiertes Abrufen von Daten (Scraping), außer über die bereitgestellte API im Observatory-Tarif</li>
+            </ul>
+
+            <h3>3.3 API-Nutzung (Observatory-Tarif)</h3>
+            <p>Die API darf ausschließlich für eigene Projekte genutzt werden. Eine Weitergabe von über die API abgerufenen Daten an Dritte ist nicht gestattet. Der Anbieter behält sich vor, die API-Nutzung bei missbräuchlicher Verwendung einzuschränken.</p>
+
+            <h2>4. Rechte des Anbieters</h2>
+            <p>Der Anbieter behält sich folgende Rechte vor:</p>
+            <ul>
+                <li>Alle <strong>Urheber- und Verwertungsrechte</strong> an der Software, einschließlich aller Updates und Erweiterungen</li>
+                <li>Das Recht zur <strong>Änderung der Software</strong>, einschließlich der Funktionen und der Benutzeroberfläche</li>
+                <li>Das Recht zur <strong>Einstellung des Dienstes</strong> mit angemessener Vorankündigung (mindestens 3 Monate)</li>
+                <li>Die <strong>Markenrechte</strong> an „ClearSkyAlert" und dem zugehörigen Logo</li>
+            </ul>
+
+            <h2>5. Gewährleistung</h2>
+            <p>Der Anbieter gewährleistet, dass die Software im Wesentlichen den in der Produktbeschreibung angegebenen Funktionen entspricht. Die Gewährleistung umfasst:</p>
+            <ul>
+                <li>Behebung von Softwarefehlern durch Updates</li>
+                <li>Aufrechterhaltung der Verfügbarkeit (Ziel: 99% Uptime, ausgenommen geplante Wartungsarbeiten)</li>
+            </ul>
+            <p>Die Gewährleistung erstreckt sich <strong>nicht</strong> auf die Richtigkeit der Wettervorhersagen, da diese auf Daten Dritter basieren.</p>
+
+            <h2>6. Haftungsbeschränkung</h2>
+            <div class="info-block warning">
+                <p><strong>Wichtiger Hinweis:</strong> Die folgenden Haftungsbeschränkungen gelten im gesetzlich zulässigen Rahmen.</p>
+            </div>
+
+            <h3>6.1 Haftungsausschluss</h3>
+            <p>Der Anbieter haftet <strong>nicht</strong> für:</p>
+            <ul>
+                <li>Schäden, die durch unrichtige Wettervorhersagen entstehen</li>
+                <li>Entgangene Beobachtungsmöglichkeiten aufgrund falscher Prognosen</li>
+                <li>Schäden an Ausrüstung, die auf Grundlage der Vorhersagen verwendet wurde</li>
+                <li>Datenverlust beim Nutzer</li>
+                <li>Ausfälle oder Störungen, die auf höhere Gewalt zurückzuführen sind</li>
+            </ul>
+
+            <h3>6.2 Haftungsbegrenzung</h3>
+            <p>Die Haftung des Anbieters ist in jedem Fall begrenzt auf:</p>
+            <ul>
+                <li>Bei Vorsatz und grober Fahrlässigkeit: unbeschränkte Haftung</li>
+                <li>Bei leichter Fahrlässigkeit: Haftung nur bei Verletzung wesentlicher Vertragspflichten, begrenzt auf den vorhersehbaren, vertragstypischen Schaden</li>
+                <li>Maximale Haftungssumme: Höhe der vom Nutzer in den letzten 12 Monaten gezahlten Entgelte</li>
+            </ul>
+            <p>Diese Beschränkungen gelten nicht für Schäden aus der Verletzung von Leben, Körper oder Gesundheit.</p>
+
+            <h2>7. Laufzeit und Kündigung</h2>
+            <p>Das Abonnement läuft für die jeweils gewählte Laufzeit (monatlich oder jährlich) und verlängert sich automatisch, sofern es nicht gekündigt wird. Die Kündigung ist jederzeit zum Ende der Laufzeit möglich.</p>
+            <p>Der Anbieter ist zur außerordentlichen Kündigung berechtigt bei:</p>
+            <ul>
+                <li>Verstoß gegen diese Nutzungsbedingungen</li>
+                <li>Missbrauch der Software oder API</li>
+                <li>Zahlungsverzug von mehr als 14 Tagen</li>
+            </ul>
+
+            <h2>8. Änderungen der Nutzungsbedingungen</h2>
+            <p>Der Anbieter behält sich vor, diese Nutzungsbedingungen zu ändern. Änderungen werden mindestens 4 Wochen vor Inkrafttreten per E-Mail angekündigt. Widerspricht der Nutzer nicht innerhalb von 4 Wochen, gelten die neuen Bedingungen als akzeptiert.</p>
+
+            <h2>9. Schlussbestimmungen</h2>
+            <p>Es gilt österreichisches Recht unter Ausschluss des UN-Kaufrechts. Gerichtsstand ist Wien, sofern der Nutzer Unternehmer ist. Sollten einzelne Bestimmungen unwirksam sein, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.</p>
+
+            <h2>10. Kontakt</h2>
+            <p>Bei Fragen zu diesen Nutzungsbedingungen wenden Sie sich bitte an:</p>
+            <div class="info-block">
+                <p><strong>NovaSoft GmbH</strong></p>
+                <p>E-Mail: <a href="mailto:e12227668@student.tuwien.ac.at">e12227668@student.tuwien.ac.at</a></p>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 NovaSoft GmbH</p>
+                <div class="footer-links">
+                    <a href="impressum.html">Impressum</a>
+                    <a href="datenschutz.html">Datenschutz</a>
+                    <a href="lizenz.html">Lizenz</a>
+                    <a href="barrierefreiheit.html">Barrierefreiheit</a>
+                    
+                    <a href="medien.html">Mediennachweis</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

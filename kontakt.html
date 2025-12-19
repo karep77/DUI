@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kontaktieren Sie die NovaSoft GmbH - Fragen zu ClearSkyAlert">
+    <title>Kontakt | ClearSkyAlert</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-card: #252542;
+            --primary: #eab308;
+            --text: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --border: #3a3a5a;
+            --focus: #22d3ee;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg-dark);
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            background: var(--primary);
+            color: #000;
+            padding: 8px 16px;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        a:focus, button:focus, input:focus, textarea:focus, select:focus {
+            outline: 3px solid var(--focus);
+            outline-offset: 2px;
+        }
+
+        a {
+            color: var(--focus);
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-card);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo:hover {
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            font-size: 1.5rem;
+        }
+
+        .nav-main {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .nav-main a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 8px 12px;
+        }
+
+        .nav-main a:hover,
+        .nav-main a[aria-current="page"] {
+            color: var(--primary);
+        }
+
+        /* Content */
+        .page-content {
+            padding: 40px 0;
+        }
+
+        .page-content h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .page-content h2 {
+            font-size: 1.3rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+        }
+
+        .page-content p {
+            margin-bottom: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Contact Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 700px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Form Styles */
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            font-family: 'Open Sans', Arial, sans-serif;
+            font-size: 1rem;
+            color: var(--text);
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .required {
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: #fbbf24;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            padding: 10px 0;
+        }
+
+        .contact-info h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+        }
+
+        .info-item strong {
+            display: block;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            margin: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 600px) {
+            .header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-main {
+                justify-content: center;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+    <header class="header" role="banner">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="ClearSkyAlert Startseite">
+                <span class="logo-icon" aria-hidden="true">★</span>
+                ClearSkyAlert
+            </a>
+            
+            <nav class="nav-main" role="navigation" aria-label="Hauptnavigation">
+                <a href="index.html">Startseite</a>
+                <a href="ueber-uns.html">Über uns</a>
+                <a href="lizenz.html">Lizenz</a>
+                <a href="datenschutz.html">Datenschutz</a>
+                <a href="kontakt.html" aria-current="page">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="page-content">
+        <div class="container">
+            <h1>Kontakt</h1>
+            <p class="subtitle">Haben Sie Fragen zu ClearSkyAlert? Wir helfen Ihnen gerne weiter.</p>
+
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <h2>Nachricht senden</h2>
+                    <form action="#" method="post">
+                        <div class="form-group">
+                            <label for="name">Name <span class="required">*</span></label>
+                            <input type="text" id="name" name="name" required placeholder="Ihr Name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">E-Mail <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required placeholder="ihre@email.at">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Betreff</label>
+                            <select id="subject" name="subject">
+                                <option value="allgemein">Allgemeine Anfrage</option>
+                                <option value="support">Technischer Support</option>
+                                <option value="abo">Fragen zum Abonnement</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="sonstiges">Sonstiges</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Nachricht <span class="required">*</span></label>
+                            <textarea id="message" name="message" required placeholder="Ihre Nachricht..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <small>Mit <span class="required">*</span> markierte Felder sind Pflichtfelder. Informationen zur Datenverarbeitung finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Nachricht senden</button>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <h2>Kontaktdaten</h2>
+                    
+                    <div class="info-item">
+                        <strong>Adresse</strong>
+                        <p>NovaSoft GmbH</p>
+                        <p>Altschauerberg 8</p>
+                        <p>91448 Emskirchen</p>
+                        <p>Österreich</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>E-Mail</strong>
+                        <p><a href="mailto:e12227668@student.tuwien.ac.at">e12227668@student.tuwien.ac.at</a></p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Telefon</strong>
+                        <p>+43 1 234 567 89</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Geschäftszeiten</strong>
+                        <p>Montag – Freitag: 9:00 – 17:00 Uhr</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Support</strong>
+                        <p>Für technische Fragen zu ClearSkyAlert steht unser Support-Team während der Geschäftszeiten zur Verfügung.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 NovaSoft GmbH</p>
+                <div class="footer-links">
+                    <a href="impressum.html">Impressum</a>
+                    <a href="datenschutz.html">Datenschutz</a>
+                    <a href="lizenz.html">Lizenz</a>
+                    <a href="barrierefreiheit.html">Barrierefreiheit</a>
+                    
+                    <a href="medien.html">Mediennachweis</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

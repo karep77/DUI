@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Datenschutzerklärung der NovaSoft GmbH gemäß DSGVO">
+    <title>Datenschutz | ClearSkyAlert</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-card: #252542;
+            --primary: #eab308;
+            --text: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --border: #3a3a5a;
+            --focus: #22d3ee;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg-dark);
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            background: var(--primary);
+            color: #000;
+            padding: 8px 16px;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        a:focus, button:focus, input:focus {
+            outline: 3px solid var(--focus);
+            outline-offset: 2px;
+        }
+
+        a {
+            color: var(--focus);
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-card);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo:hover {
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            font-size: 1.5rem;
+        }
+
+        .nav-main {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .nav-main a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 8px 12px;
+        }
+
+        .nav-main a:hover,
+        .nav-main a[aria-current="page"] {
+            color: var(--primary);
+        }
+
+        /* Content */
+        .page-content {
+            padding: 40px 0;
+        }
+
+        .page-content h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .page-content h2 {
+            font-size: 1.3rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-content h3 {
+            font-size: 1.1rem;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        .page-content p {
+            margin-bottom: 12px;
+            color: var(--text-muted);
+        }
+
+        .page-content ul {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            color: var(--text-muted);
+        }
+
+        .page-content li {
+            margin-bottom: 6px;
+        }
+
+        .page-content strong {
+            color: var(--text);
+        }
+
+        .info-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .info-block p {
+            margin-bottom: 8px;
+        }
+
+        .info-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 600px) {
+            .header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-main {
+                justify-content: center;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+    <header class="header" role="banner">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="ClearSkyAlert Startseite">
+                <span class="logo-icon" aria-hidden="true">★</span>
+                ClearSkyAlert
+            </a>
+            
+            <nav class="nav-main" role="navigation" aria-label="Hauptnavigation">
+                <a href="index.html">Startseite</a>
+                <a href="ueber-uns.html">Über uns</a>
+                <a href="lizenz.html">Lizenz</a>
+                <a href="datenschutz.html" aria-current="page">Datenschutz</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="page-content">
+        <div class="container">
+            <h1>Datenschutzerklärung</h1>
+            <p class="subtitle">Stand: Dezember 2025</p>
+
+            <h2>1. Verantwortlicher</h2>
+            <div class="info-block">
+                <p><strong>NovaSoft GmbH</strong></p>
+                <p>Altschauerberg 8</p>
+                <p>91448 Emskirchen</p>
+                <p>Österreich</p>
+                <p><strong>E-Mail:</strong> e12227668@student.tuwien.ac.at</p>
+            </div>
+            <p>Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist die oben genannte Stelle.</p>
+
+            <h2>2. Grundsätze der Datenverarbeitung</h2>
+            <p>Wir verarbeiten personenbezogene Daten im Einklang mit der DSGVO und dem österreichischen Datenschutzgesetz (DSG). Personenbezogene Daten werden nur erhoben, wenn Sie uns diese freiwillig mitteilen oder wenn die Verarbeitung zur Vertragserfüllung notwendig ist.</p>
+
+            <h2>3. Erhobene Daten</h2>
+            
+            <h3>3.1 Beim Besuch der Website</h3>
+            <p>Bei jedem Zugriff auf unsere Website werden automatisch folgende Daten erhoben:</p>
+            <ul>
+                <li>IP-Adresse (anonymisiert)</li>
+                <li>Datum und Uhrzeit des Zugriffs</li>
+                <li>Aufgerufene Seite</li>
+                <li>Browsertyp und -version</li>
+                <li>Betriebssystem</li>
+            </ul>
+            <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der technischen Bereitstellung der Website).</p>
+
+            <h3>3.2 Bei Nutzung von ClearSkyAlert</h3>
+            <p>Wenn Sie unsere Software nutzen, verarbeiten wir je nach gewähltem Tarif:</p>
+            <ul>
+                <li><strong>Standortdaten:</strong> Zur Bereitstellung lokaler Wettervorhersagen. Diese werden nur mit Ihrer ausdrücklichen Einwilligung erhoben.</li>
+                <li><strong>E-Mail-Adresse:</strong> Für Push-Benachrichtigungen und Kontoverwaltung.</li>
+                <li><strong>Zahlungsdaten:</strong> Bei kostenpflichtigen Abonnements, verarbeitet durch unseren Zahlungsdienstleister.</li>
+            </ul>
+            <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung) bzw. Art. 6 Abs. 1 lit. a DSGVO (Einwilligung bei Standortdaten).</p>
+
+            <h3>3.3 Kontaktformular</h3>
+            <p>Wenn Sie unser Kontaktformular nutzen, verarbeiten wir:</p>
+            <ul>
+                <li>Name</li>
+                <li>E-Mail-Adresse</li>
+                <li>Ihre Nachricht</li>
+            </ul>
+            <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) oder Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).</p>
+
+            <h2>4. Cookies</h2>
+            <p>Unsere Website verwendet technisch notwendige Cookies, die für den Betrieb der Website erforderlich sind. Diese Cookies speichern keine personenbezogenen Daten.</p>
+            <p>Analytische Cookies werden nur mit Ihrer ausdrücklichen Einwilligung gesetzt.</p>
+
+            <h2>5. Datenweitergabe</h2>
+            <p>Eine Weitergabe Ihrer Daten an Dritte erfolgt nur:</p>
+            <ul>
+                <li>Wenn Sie ausdrücklich eingewilligt haben (Art. 6 Abs. 1 lit. a DSGVO)</li>
+                <li>Wenn dies zur Vertragserfüllung erforderlich ist (Art. 6 Abs. 1 lit. b DSGVO)</li>
+                <li>Wenn eine gesetzliche Verpflichtung besteht (Art. 6 Abs. 1 lit. c DSGVO)</li>
+            </ul>
+
+            <h3>5.1 Auftragsverarbeiter</h3>
+            <p>Wir setzen folgende Dienstleister ein:</p>
+            <ul>
+                <li><strong>Hosting:</strong> GitHub Pages (GitHub Inc., USA) – für das Hosting dieser Website</li>
+                <li><strong>Wetterdaten:</strong> Open-Meteo – für Wettervorhersagen</li>
+            </ul>
+            <p>Mit allen Auftragsverarbeitern wurden entsprechende Verträge gemäß Art. 28 DSGVO geschlossen.</p>
+
+            <h2>6. Speicherdauer</h2>
+            <p>Wir speichern Ihre personenbezogenen Daten nur so lange, wie es für die jeweiligen Zwecke erforderlich ist oder gesetzliche Aufbewahrungsfristen bestehen:</p>
+            <ul>
+                <li>Kontaktanfragen: 3 Jahre nach Abschluss der Kommunikation</li>
+                <li>Vertragsdaten: 7 Jahre (gesetzliche Aufbewahrungspflicht)</li>
+                <li>Server-Logfiles: 7 Tage</li>
+            </ul>
+
+            <h2>7. Ihre Rechte</h2>
+            <p>Sie haben folgende Rechte bezüglich Ihrer personenbezogenen Daten:</p>
+            <ul>
+                <li><strong>Auskunft (Art. 15 DSGVO):</strong> Sie können Auskunft über Ihre gespeicherten Daten verlangen.</li>
+                <li><strong>Berichtigung (Art. 16 DSGVO):</strong> Sie können die Berichtigung unrichtiger Daten verlangen.</li>
+                <li><strong>Löschung (Art. 17 DSGVO):</strong> Sie können die Löschung Ihrer Daten verlangen.</li>
+                <li><strong>Einschränkung (Art. 18 DSGVO):</strong> Sie können die Einschränkung der Verarbeitung verlangen.</li>
+                <li><strong>Datenübertragbarkeit (Art. 20 DSGVO):</strong> Sie können Ihre Daten in einem gängigen Format erhalten.</li>
+                <li><strong>Widerspruch (Art. 21 DSGVO):</strong> Sie können der Verarbeitung widersprechen.</li>
+                <li><strong>Widerruf (Art. 7 Abs. 3 DSGVO):</strong> Sie können erteilte Einwilligungen jederzeit widerrufen.</li>
+            </ul>
+            <p>Zur Ausübung Ihrer Rechte wenden Sie sich bitte an die oben genannte Kontaktadresse.</p>
+
+            <h2>8. Beschwerderecht</h2>
+            <p>Sie haben das Recht, sich bei der zuständigen Aufsichtsbehörde zu beschweren:</p>
+            <div class="info-block">
+                <p><strong>Österreichische Datenschutzbehörde</strong></p>
+                <p>Barichgasse 40-42</p>
+                <p>1030 Wien</p>
+                <p>E-Mail: dsb@dsb.gv.at</p>
+                <p>Website: <a href="https://www.dsb.gv.at" target="_blank" rel="noopener noreferrer">www.dsb.gv.at</a></p>
+            </div>
+
+            <h2>9. Datensicherheit</h2>
+            <p>Wir setzen technische und organisatorische Maßnahmen ein, um Ihre Daten gegen Verlust, Zerstörung, Manipulation und unberechtigten Zugriff zu schützen. Unsere Website verwendet eine SSL-Verschlüsselung (erkennbar an „https://").</p>
+
+            <h2>10. Änderungen dieser Datenschutzerklärung</h2>
+            <p>Wir behalten uns vor, diese Datenschutzerklärung anzupassen, um sie an geänderte Rechtslagen oder bei Änderungen unserer Dienstleistungen anzupassen. Die aktuelle Version finden Sie stets auf dieser Seite.</p>
+
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 NovaSoft GmbH</p>
+                <div class="footer-links">
+                    <a href="impressum.html">Impressum</a>
+                    <a href="datenschutz.html">Datenschutz</a>
+                    <a href="lizenz.html">Lizenz</a>
+                    <a href="barrierefreiheit.html">Barrierefreiheit</a>
+                    <a href="medien.html">Mediennachweis</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
