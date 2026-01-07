@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mediennachweis und Urheberrechtshinweise für ClearSkyAlert">
+    <title>Mediennachweis | ClearSkyAlert</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-card: #252542;
+            --primary: #eab308;
+            --text: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --border: #3a3a5a;
+            --focus: #22d3ee;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg-dark);
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            background: var(--primary);
+            color: #000;
+            padding: 8px 16px;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        a:focus, button:focus, input:focus {
+            outline: 3px solid var(--focus);
+            outline-offset: 2px;
+        }
+
+        a {
+            color: var(--focus);
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: var(--bg-card);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo:hover {
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            font-size: 1.5rem;
+        }
+
+        .nav-main {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .nav-main a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 8px 12px;
+        }
+
+        .nav-main a:hover,
+        .nav-main a[aria-current="page"] {
+            color: var(--primary);
+        }
+
+        .page-content {
+            padding: 40px 0;
+        }
+
+        .page-content h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .page-content h2 {
+            font-size: 1.3rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-content h3 {
+            font-size: 1.1rem;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        .page-content p {
+            margin-bottom: 12px;
+            color: var(--text-muted);
+        }
+
+        .page-content ul {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            color: var(--text-muted);
+        }
+
+        .page-content li {
+            margin-bottom: 6px;
+        }
+
+        .page-content strong {
+            color: var(--text);
+        }
+
+        .media-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .media-card h3 {
+            margin-top: 0;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .media-item {
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+        }
+
+        .media-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .media-item:first-of-type {
+            padding-top: 0;
+        }
+
+        .media-title {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .media-details {
+            font-size: 0.9rem;
+        }
+
+        .media-details p {
+            margin-bottom: 4px;
+        }
+
+        .license-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .license-badge.cc0 {
+            background: #22c55e;
+        }
+
+        .license-badge.cc-by {
+            background: #3b82f6;
+            color: #fff;
+        }
+
+        .license-badge.ofl {
+            background: #8b5cf6;
+            color: #fff;
+        }
+
+        .media-preview {
+            margin-top: 10px;
+            max-width: 200px;
+            border-radius: 4px;
+        }
+
+        .info-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 600px) {
+            .header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-main {
+                justify-content: center;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+    <header class="header" role="banner">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="ClearSkyAlert Startseite">
+                <span class="logo-icon" aria-hidden="true">★</span>
+                ClearSkyAlert
+            </a>
+            
+            <nav class="nav-main" role="navigation" aria-label="Hauptnavigation">
+                <a href="index.html">Startseite</a>
+                <a href="ueber-uns.html">Über uns</a>
+                <a href="lizenz.html">Lizenz</a>
+                <a href="datenschutz.html">Datenschutz</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="page-content">
+        <div class="container">
+            <h1>Mediennachweis</h1>
+            <p class="subtitle">Dokumentation aller verwendeten Medien und deren Lizenzen</p>
+
+            <p>Auf dieser Seite dokumentieren wir alle auf unserer Website verwendeten Medien (Bilder, Schriftarten, Icons, Videos, Audio) sowie deren Urheber und Lizenzbedingungen gemäß den Anforderungen des österreichischen Urheberrechtsgesetzes (UrhG).</p>
+
+            <h2>Übersicht der Lizenztypen</h2>
+            <div class="info-block">
+                <p><span class="license-badge cc0">CC0 / Public Domain</span> Gemeinfrei – keine Einschränkungen, keine Namensnennung erforderlich</p>
+                <p><span class="license-badge cc-by">CC BY 4.0</span> Namensnennung erforderlich, kommerzielle Nutzung erlaubt</p>
+                <p><span class="license-badge ofl">SIL OFL 1.1</span> Open Font License – freie Nutzung, Einbettung erlaubt</p>
+            </div>
+
+            <!-- Schriftarten -->
+            <div class="media-card">
+                <h3>Schriftarten (Fonts)</h3>
+                
+                <div class="media-item">
+                    <div class="media-title">Open Sans</div>
+                    <div class="media-details">
+                        <p><strong>Designer:</strong> Steve Matteson</p>
+                        <p><strong>Quelle:</strong> <a href="https://fonts.google.com/specimen/Open+Sans" target="_blank" rel="noopener noreferrer">Google Fonts</a></p>
+                        <p><strong>Lizenz:</strong> <span class="license-badge ofl">SIL Open Font License 1.1</span></p>
+                        <p><strong>Verwendung:</strong> Gesamte Website (Fließtext, Überschriften, Navigation)</p>
+                        <p><strong>Lizenztext:</strong> <a href="https://openfontlicense.org/" target="_blank" rel="noopener noreferrer">openfontlicense.org</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bilder -->
+            <div class="media-card">
+                <h3>Bilder (Images)</h3>
+                
+                <div class="media-item">
+                    <div class="media-title">Milky Way Galaxy</div>
+                    <div class="media-details">
+                        <p><strong>Urheber:</strong> NASA/JPL-Caltech</p>
+                        <p><strong>Quelle:</strong> <a href="https://commons.wikimedia.org/wiki/File:Milky_Way_Galaxy.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></p>
+                        <p><strong>Lizenz:</strong> <span class="license-badge cc0">Public Domain</span></p>
+                        <p><strong>Verwendung:</strong> Hintergrundbild Hero-Bereich (Startseite)</p>
+                        <p><strong>Hinweis:</strong> NASA-Bilder sind gemäß NASA Media Usage Guidelines gemeinfrei.</p>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-title">Night Sky Stars</div>
+                    <div class="media-details">
+                        <p><strong>Urheber:</strong> European Southern Observatory (ESO)</p>
+                        <p><strong>Quelle:</strong> <a href="https://commons.wikimedia.org/wiki/Category:Night_sky" target="_blank" rel="noopener noreferrer">Wikimedia Commons – Category:Night sky</a></p>
+                        <p><strong>Lizenz:</strong> <span class="license-badge cc-by">CC BY 4.0</span></p>
+                        <p><strong>Verwendung:</strong> Illustrationen auf der Über-uns-Seite</p>
+                        <p><strong>Namensnennung:</strong> ESO, Creative Commons Attribution 4.0</p>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-title">Moon Phases Diagram</div>
+                    <div class="media-details">
+                        <p><strong>Urheber:</strong> Orion 8</p>
+                        <p><strong>Quelle:</strong> <a href="https://commons.wikimedia.org/wiki/File:Moon_phases_en.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></p>
+                        <p><strong>Lizenz:</strong> <span class="license-badge cc-by">CC BY-SA 3.0</span></p>
+                        <p><strong>Verwendung:</strong> Illustration Mondphasen-Feature</p>
+                        <p><strong>Namensnennung:</strong> Orion 8, Wikimedia Commons</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Icons -->
+            <div class="media-card">
+                <h3>Icons und Symbole</h3>
+                
+                <div class="media-item">
+                    <div class="media-title">Unicode Emoji</div>
+                    <div class="media-details">
+                        <p><strong>Verwendete Symbole:</strong> ★ (U+2605), ☁️ (U+2601), 🔔 (U+1F514), 🌡️ (U+1F321), 🌙 (U+1F319), 📍 (U+1F4CD), 📊 (U+1F4CA), 👨‍💻, 👩‍🔬, 👨‍🎨</p>
+                        <p><strong>Quelle:</strong> Unicode Standard</p>
+                        <p><strong>Lizenz:</strong> <span class="license-badge cc0">Gemeinfrei</span></p>
+                        <p><strong>Verwendung:</strong> Feature-Icons, Team-Avatare, dekorative Elemente</p>
+                        <p><strong>Hinweis:</strong> Unicode-Zeichen sind standardisiert und frei verwendbar. Die visuelle Darstellung hängt vom Betriebssystem/Browser ab.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Videos -->
+            <div class="media-card">
+                <h3>Videos</h3>
+                
+                <div class="media-item">
+                    <div class="media-title">Night Sky Time Lapse</div>
+                    <div class="media-details">
+                        <p><strong>Urheber:</strong> FreeSwissVideo</p>
+                        <p><strong>Quelle:</strong> <a href="https://commons.wikimedia.org/wiki/File:Night_sky_time_lapse.webm" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></p>
+                        <p><strong>Lizenz:</strong> <span class="license-badge cc-by">CC BY 3.0</span></p>
+                        <p><strong>Verwendung:</strong> Demonstrationsvideo (zukünftige Verwendung geplant)</p>
+                        <p><strong>Namensnennung:</strong> FreeSwissVideo, YouTube</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audio -->
+            <div class="media-card">
+                <h3>Audio / Sounds</h3>
+                
+                <div class="media-item">
+                    <div class="media-title">Notification Sound</div>
+                    <div class="media-details">
+                        <p><strong>Urheber:</strong> Eigenproduktion NovaSoft GmbH</p>
+                        <p><strong>Quelle:</strong> Intern erstellt</p>
+                        <p><strong>Lizenz:</strong> Proprietär (alle Rechte vorbehalten)</p>
+                        <p><strong>Verwendung:</strong> Push-Benachrichtigungston in der ClearSkyAlert-App</p>
+                        <p><strong>Hinweis:</strong> Dieser Sound wurde eigens für ClearSkyAlert komponiert und ist urheberrechtlich geschützt.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Texte -->
+            <div class="media-card">
+                <h3>Texte und Inhalte</h3>
+                
+                <div class="media-item">
+                    <div class="media-title">Website-Texte</div>
+                    <div class="media-details">
+                        <p><strong>Urheber:</strong> NovaSoft GmbH</p>
+                        <p><strong>Lizenz:</strong> Alle Rechte vorbehalten</p>
+                        <p><strong>Verwendung:</strong> Produktbeschreibungen, rechtliche Texte, Marketinginhalte</p>
+                        <p><strong>Hinweis:</strong> Alle Texte auf dieser Website sind urheberrechtlich geschützt. Eine Vervielfältigung oder Verwendung bedarf der schriftlichen Genehmigung.</p>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-title">Wetterdaten</div>
+                    <div class="media-details">
+                        <p><strong>Quelle:</strong> <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
+                        <p><strong>Lizenz:</strong> <span class="license-badge cc-by">CC BY 4.0</span></p>
+                        <p><strong>Verwendung:</strong> Wettervorhersagen in der ClearSkyAlert-App</p>
+                        <p><strong>Namensnennung:</strong> Weather data by Open-Meteo.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Rechtliche Hinweise</h2>
+            <p>Wir haben alle verwendeten Medien sorgfältig auf ihre Lizenzbedingungen geprüft und stellen sicher, dass wir über die erforderlichen Verwertungsrechte verfügen. Sollten Sie der Meinung sein, dass Ihre Urheberrechte verletzt wurden, kontaktieren Sie uns bitte umgehend unter <a href="mailto:e12227668@student.tuwien.ac.at">e12227668@student.tuwien.ac.at</a>.</p>
+
+            <h2>Verwendete Verwertungsrechte</h2>
+            <p>Gemäß § 14 ff. UrhG (Urheberrechtsgesetz) haben wir für alle verwendeten Medien folgende Rechte eingeholt oder nutzen diese im Rahmen der jeweiligen freien Lizenzen:</p>
+            <ul>
+                <li><strong>Vervielfältigungsrecht (§ 15 UrhG):</strong> Recht zur Speicherung und Kopie auf unseren Servern</li>
+                <li><strong>Verbreitungsrecht (§ 16 UrhG):</strong> Recht zur öffentlichen Zugänglichmachung über das Internet</li>
+                <li><strong>Zurverfügungstellungsrecht (§ 18a UrhG):</strong> Recht zur Bereitstellung zum Abruf auf unserer Website</li>
+                <li><strong>Bearbeitungsrecht (§ 21 UrhG):</strong> Wo durch die Lizenz erlaubt, Recht zur Anpassung (z.B. Größenänderung von Bildern)</li>
+            </ul>
+
+            <h2>Freie Werknutzungen</h2>
+            <p>Bestimmte Nutzungen sind gemäß §§ 41-59 UrhG ohne Zustimmung des Urhebers erlaubt:</p>
+            <ul>
+                <li><strong>§ 42 UrhG:</strong> Vervielfältigung zum eigenen Gebrauch</li>
+                <li><strong>§ 42f UrhG:</strong> Zitate zu Zwecken der Kritik oder wissenschaftlichen Auseinandersetzung</li>
+                <li><strong>§ 54 UrhG:</strong> Wiedergabe von Werken an öffentlichen Plätzen</li>
+            </ul>
+
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 NovaSoft GmbH</p>
+                <div class="footer-links">
+                    <a href="impressum.html">Impressum</a>
+                    <a href="datenschutz.html">Datenschutz</a>
+                    <a href="lizenz.html">Lizenz</a>
+                    <a href="barrierefreiheit.html">Barrierefreiheit</a></li>
+                    <li><a href="medien.html">Mediennachweis</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Barrierefreiheitserklärung für ClearSkyAlert gemäß Web-Zugänglichkeits-Gesetz">
+    <title>Barrierefreiheit | ClearSkyAlert</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-card: #252542;
+            --primary: #eab308;
+            --text: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --border: #3a3a5a;
+            --focus: #22d3ee;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg-dark);
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            background: var(--primary);
+            color: #000;
+            padding: 8px 16px;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        a:focus, button:focus, input:focus {
+            outline: 3px solid var(--focus);
+            outline-offset: 2px;
+        }
+
+        a {
+            color: var(--focus);
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: var(--bg-card);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo:hover {
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            font-size: 1.5rem;
+        }
+
+        .nav-main {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .nav-main a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 8px 12px;
+        }
+
+        .nav-main a:hover,
+        .nav-main a[aria-current="page"] {
+            color: var(--primary);
+        }
+
+        .page-content {
+            padding: 40px 0;
+        }
+
+        .page-content h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .page-content h2 {
+            font-size: 1.3rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-content p {
+            margin-bottom: 12px;
+            color: var(--text-muted);
+        }
+
+        .page-content ul {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            color: var(--text-muted);
+        }
+
+        .page-content li {
+            margin-bottom: 6px;
+        }
+
+        .page-content strong {
+            color: var(--text);
+        }
+
+        .info-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .info-block p {
+            margin-bottom: 8px;
+        }
+
+        .info-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #22c55e;
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 600px) {
+            .header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-main {
+                justify-content: center;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+    <header class="header" role="banner">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="ClearSkyAlert Startseite">
+                <span class="logo-icon" aria-hidden="true">★</span>
+                ClearSkyAlert
+            </a>
+            
+            <nav class="nav-main" role="navigation" aria-label="Hauptnavigation">
+                <a href="index.html">Startseite</a>
+                <a href="ueber-uns.html">Über uns</a>
+                <a href="lizenz.html">Lizenz</a>
+                <a href="datenschutz.html">Datenschutz</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="page-content">
+        <div class="container">
+            <h1>Barrierefreiheitserklärung</h1>
+            <p class="subtitle">Stand: Dezember 2025</p>
+
+            <h2>Erklärung zur Barrierefreiheit</h2>
+            <p>Die NovaSoft GmbH ist bemüht, ihre Website und mobile Anwendungen im Einklang mit dem Barrierefreiheitsgesetz (BaFG) und den Web Content Accessibility Guidelines (WCAG) 2.2 auf Stufe AA barrierefrei zugänglich zu machen.</p>
+            <p>Diese Erklärung zur Barrierefreiheit gilt für die Website <strong>https://karep77.github.io/dui/</strong>.</p>
+
+            <h2>Stand der Vereinbarkeit</h2>
+            <div class="info-block">
+                <p><span class="status-badge">Weitgehend vereinbar</span></p>
+                <p style="margin-top: 15px;">Diese Website ist weitgehend mit WCAG 2.2 Stufe AA vereinbar.</p>
+            </div>
+
+            <h2>Erstellung dieser Erklärung</h2>
+            <p>Diese Erklärung wurde am 5. Dezember 2025 erstellt. Die Bewertung basiert auf einer Selbstbewertung durch die NovaSoft GmbH.</p>
+            <p>Die letzte Überprüfung erfolgte am 5. Dezember 2025.</p>
+
+            <h2>Maßnahmen zur Barrierefreiheit</h2>
+            <p>Wir haben folgende Maßnahmen ergriffen, um die Barrierefreiheit unserer Website sicherzustellen:</p>
+            <ul>
+                <li><strong>Semantisches HTML:</strong> Verwendung korrekter HTML-Elemente (header, nav, main, footer, section, article) für eine klare Dokumentstruktur</li>
+                <li><strong>Tastaturnavigation:</strong> Alle interaktiven Elemente sind per Tastatur erreichbar und bedienbar</li>
+                <li><strong>Skip-Links:</strong> Möglichkeit, direkt zum Hauptinhalt zu springen</li>
+                <li><strong>Fokus-Indikatoren:</strong> Deutlich sichtbare Fokus-Styles für alle interaktiven Elemente</li>
+                <li><strong>Farbkontraste:</strong> Ausreichende Kontrastverhältnisse zwischen Text und Hintergrund (mindestens 4.5:1)</li>
+                <li><strong>Responsive Design:</strong> Die Website ist auf verschiedenen Geräten und Bildschirmgrößen nutzbar</li>
+                <li><strong>Textvergrößerung:</strong> Unterstützung für Zoom bis 200% ohne Verlust von Funktionalität</li>
+                <li><strong>Bewegungsreduzierung:</strong> Respektierung der Benutzereinstellung „prefers-reduced-motion"</li>
+                <li><strong>Sprachauszeichnung:</strong> Korrekte Angabe der Dokumentsprache (lang="de")</li>
+                <li><strong>Formulare:</strong> Alle Formularfelder haben zugeordnete Labels</li>
+                <li><strong>ARIA-Attribute:</strong> Verwendung von ARIA-Labels und -Rollen wo sinnvoll</li>
+            </ul>
+
+            <h2>Bekannte Einschränkungen</h2>
+            <p>Trotz unserer Bemühungen können einige Bereiche Einschränkungen aufweisen:</p>
+            <ul>
+                <li>Einige dekorative Elemente (Emojis) werden möglicherweise nicht von allen Screenreadern korrekt interpretiert. Diese sind jedoch als dekorativ gekennzeichnet (aria-hidden="true").</li>
+                <li>Die externe Google Fonts-Einbindung könnte bei sehr langsamen Verbindungen zu kurzzeitigen Darstellungsproblemen führen.</li>
+            </ul>
+
+            <h2>Feedback und Kontakt</h2>
+            <p>Sollten Ihnen Barrieren auf unserer Website auffallen oder haben Sie Fragen zur Barrierefreiheit, kontaktieren Sie uns bitte:</p>
+            <div class="info-block">
+                <p><strong>NovaSoft GmbH</strong></p>
+                <p>E-Mail: <a href="mailto:e12227668@student.tuwien.ac.at">e12227668@student.tuwien.ac.at</a></p>
+                <p>Betreff: Barrierefreiheit</p>
+            </div>
+            <p>Wir bemühen uns, Ihre Anfrage innerhalb von 14 Tagen zu beantworten.</p>
+
+            <h2>Durchsetzungsverfahren</h2>
+            <p>Sollten Sie der Meinung sein, dass unsere Website nicht den Barrierefreiheitsanforderungen entspricht und wir auf Ihre Anfrage nicht zufriedenstellend reagiert haben, können Sie sich an die zuständige Beschwerdestelle wenden:</p>
+            <div class="info-block">
+                <p><strong>Österreichische Forschungsförderungsgesellschaft (FFG)</strong></p>
+                <p>Sensengasse 1</p>
+                <p>1090 Wien</p>
+                <p>Website: <a href="https://www.ffg.at" target="_blank" rel="noopener noreferrer">www.ffg.at</a></p>
+            </div>
+
+            <h2>Technische Spezifikationen</h2>
+            <p>Die Barrierefreiheit dieser Website basiert auf folgenden Technologien:</p>
+            <ul>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>WAI-ARIA</li>
+            </ul>
+            <p>Diese Technologien werden von den gängigen Browsern und Hilfstechnologien unterstützt.</p>
+
+            <h2>Prüfmethoden</h2>
+            <p>Die Barrierefreiheit wurde mit folgenden Methoden überprüft:</p>
+            <ul>
+                <li>Automatisierte Tests mit WAVE Web Accessibility Evaluation Tool</li>
+                <li>Automatisierte Tests mit axe DevTools</li>
+                <li>Manuelle Prüfung der Tastaturnavigation</li>
+                <li>Überprüfung der Farbkontraste</li>
+                <li>Test der Textvergrößerung (200%)</li>
+            </ul>
+
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 NovaSoft GmbH</p>
+                <div class="footer-links">
+                    <a href="impressum.html">Impressum</a>
+                    <a href="datenschutz.html">Datenschutz</a>
+                    <a href="lizenz.html">Lizenz</a>
+                    <a href="barrierefreiheit.html">Barrierefreiheit</a>
+                    
+                    <a href="medien.html">Mediennachweis</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
